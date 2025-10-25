@@ -206,9 +206,11 @@ if __name__ == '__main__':
     L_x_coef = np.polyfit(theta, legwheel.L_l[:, 0], 7)
     L_y_coef = np.polyfit(theta, legwheel.L_l[:, 1], 7)
     G_dist = np.linalg.norm(legwheel.G  , axis=1)
+    E_dist = np.linalg.norm(legwheel.E  , axis=1)
     U_dist = np.linalg.norm(legwheel.U_l, axis=1)
     L_dist = np.linalg.norm(legwheel.L_l, axis=1)
     inv_G_dist_coef = np.polyfit(G_dist, theta, 7)
+    inv_E_dist_coef = np.polyfit(E_dist, theta, 7)
     inv_U_dist_coef = np.polyfit(U_dist, theta, 7)
     inv_L_dist_coef = np.polyfit(L_dist, theta, 7)
     end_time = time.time()  # end time
@@ -236,3 +238,4 @@ if __name__ == '__main__':
     print(f'inv_G_dist_coef = {inv_G_dist_coef[::-1].tolist()}')
     print(f'inv_U_dist_coef = {inv_U_dist_coef[::-1].tolist()}')
     print(f'inv_L_dist_coef = {inv_L_dist_coef[::-1].tolist()}')
+    print(f'inv_E_dist_coef = {inv_E_dist_coef[::-1].tolist()}')

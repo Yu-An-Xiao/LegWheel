@@ -23,7 +23,7 @@ L_y_coef = [0.020478449370300727, -0.04889887701569285, -0.08046609883658265, 0.
 inv_G_dist_coef = [-5.959032367753028, 198.86230658069783, -2844.1971931563417, 23374.510431967738, -113385.41639339655, 325135.5816168529, -511747.5158229085, 342039.91290943703]
 inv_U_dist_coef = [0.29524047232829054, 31.242020957998935, -211.52801793007131, -399.42392065317296, 27998.240942773482, -261545.9283385091, 1067954.8094097893, -1657655.6365357146]
 inv_L_dist_coef = [0.2953054355683213, 11.024121222923652, -72.41460853902848, 986.7028594015169, -8170.968258339065, 38941.91061949656, -98163.67750980039, 101569.08624570252]
-
+inv_E_dist_coef = [-26.34670791630543, 1549.4604022630056, -37840.7055147704, 511678.778670241, -4083943.8429220347, 19190175.885215674, -49133533.26671802, 52921722.035358734]
 
 #### Polynomial ####
 A_l_poly = np.array([ np.polynomial.Polynomial(A_x_coef), np.polynomial.Polynomial(A_y_coef)])
@@ -47,6 +47,7 @@ L_r_poly = np.array([-np.polynomial.Polynomial(L_x_coef), np.polynomial.Polynomi
 inv_G_dist_poly = np.polynomial.Polynomial(inv_G_dist_coef)
 inv_U_dist_poly = np.polynomial.Polynomial(inv_U_dist_coef)
 inv_L_dist_poly = np.polynomial.Polynomial(inv_L_dist_coef)
+inv_E_dist_poly = np.polynomial.Polynomial(inv_E_dist_coef)
 
 #### Derivative ####
 A_l_poly_deriv = np.array([poly.deriv() for poly in A_l_poly])
@@ -70,3 +71,4 @@ L_r_poly_deriv = np.array([poly.deriv() for poly in L_r_poly])
 inv_G_dist_poly_deriv = inv_G_dist_poly.deriv()
 inv_U_dist_poly_deriv = inv_U_dist_poly.deriv()
 inv_L_dist_poly_deriv = inv_L_dist_poly.deriv()
+inv_E_dist_poly_deriv = inv_E_dist_poly.deriv()

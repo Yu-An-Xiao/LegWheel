@@ -15,11 +15,11 @@ animate = True  # create animate file
 output_file_name = 'walk_turn'
 transform = True   # tramsform to initial configuration before first command
 BL = 0.444  # body length, 44.4 cm
-BH = 0.2     # body height, 20 cm
+BH = 0.2     # 髖關節高度 (米) - 可調整此數值
 CoM_bias = 0.0    # x bias of center of mass
 velocity = 0.1     # velocity of hip, meter per second
 sampling = 1000    # sampling rate, how many commands to one motor per second.
-stand_height = 0.25
+stand_height = 0.25    # 機器人站立高度 (米) - 可調整此數值
 step_length = np.array([0.3, 0.2, 0.2, 0.3])
 step_height = 0.04
 forward_distance = 5.0  # distance to walk
@@ -65,10 +65,11 @@ elif first_swing_leg==3:
     duty = np.array([1-2*swing_time, 0.5-2*swing_time, 0.5-swing_time, 1-swing_time]) # initial duty, left hind leg first swing
 swing_phase = np.array([0, 0, 0, 0]) # initial phase, 0:stance, 1:swing
 # Get foothold in world coordinate
-hip = np.array([[BL/2, stand_height],
-                [BL/2, stand_height],
-                [-BL/2, stand_height],
-                [-BL/2, stand_height]])
+hip_height = stand_height  # 髖關節高度，可以設為不同於 stand_height
+hip = np.array([[BL/2, hip_height],
+                [BL/2, hip_height],
+                [-BL/2, hip_height],
+                [-BL/2, hip_height]])
 if use_init_conf:
     foothold = np.array([hip[0] + relative_foothold[0],   # initial leg configuration
                         hip[0] + relative_foothold[1],
